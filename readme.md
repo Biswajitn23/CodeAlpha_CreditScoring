@@ -1,110 +1,92 @@
-# 💳 Credit Scoring Model — CodeAlpha Internship
+# Credit Scoring Model - CodeAlpha Internship
 
-🚀 A Machine Learning project that predicts an individual's creditworthiness based on financial history.
+A machine learning project to predict an individual's creditworthiness from historical financial data.
 
----
+## Project Objective
 
-## 📌 Project Overview
+- Predict credit risk (good/bad) using supervised classification.
+- Build models with financial profile features.
+- Compare models with key classification metrics.
+- Predict creditworthiness for a single individual at runtime.
 
-Financial institutions need to assess whether a person is **eligible for credit** or not.  
-This project builds a **Credit Scoring Model** using machine learning algorithms to classify applicants as:
+## Algorithms Used
 
-- ✅ **Good Credit Risk**
-- ❌ **Bad Credit Risk**
+- Logistic Regression
+- Decision Tree
+- Random Forest
 
----
+The script selects the best model by ROC-AUC on the test set.
 
-## 🎯 Objective
+## Dataset
 
-- Analyze financial data such as income, savings, loan amount, etc.
-- Predict creditworthiness using classification models
-- Evaluate model performance using industry-standard metrics
+Input file: `german_credit_data.csv`
 
----
+Main columns include:
 
-## 🧠 Machine Learning Approach
+- Age
+- Sex
+- Job
+- Housing
+- Saving accounts
+- Checking account
+- Credit amount
+- Duration
+- Purpose
+- Credit Risk (target)
 
-This is a **supervised classification problem** where:
+## Feature Engineering
 
-- Input → Financial features  
-- Output → Credit Risk (1 = Good, 0 = Bad)
+The model creates additional financial signals:
 
-### 🔹 Algorithms Used:
-- Logistic Regression  
-- Random Forest (Best Performing)
+- `MonthlyInstallment = Credit amount / Duration`
+- `LoanToAgeRatio = Credit amount / Age`
+- `LoanDurationPerAge = Duration / Age`
+- Account strength scores:
+	- `SavingAccountScore`
+	- `CheckingAccountScore`
 
----
+## Evaluation Metrics
 
-## 📊 Dataset Details
+Each model is evaluated on:
 
-The dataset contains real-world financial attributes:
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- ROC-AUC
+- Full classification report
 
-- Age  
-- Sex  
-- Job  
-- Housing  
-- Saving Accounts  
-- Checking Account  
-- Credit Amount  
-- Duration  
-- Purpose  
-- Credit Risk (Target Variable)  
+## Interactive Individual Prediction
 
----
+After model evaluation, the script asks whether you want to enter a new applicant profile.
 
-## ⚙️ Tech Stack
+- If `y` (or Enter), you can provide applicant details interactively.
+- If `n`, it uses a default sample profile.
 
-- Python  
-- Pandas  
-- NumPy  
-- Scikit-learn  
-- Matplotlib  
-- Seaborn  
+Output includes:
 
----
+- Predicted class (`GOOD CREDIT RISK` or `BAD CREDIT RISK`)
+- Probability of good risk
+- Probability of bad risk
 
-## 🔄 Project Workflow
+## Requirements
 
-1. Data Loading  
-2. Data Cleaning (handling missing values)  
-3. Feature Engineering (encoding categorical data)  
-4. Model Training  
-5. Model Evaluation  
-6. Visualization  
+- Python 3.10+
+- `numpy`
+- `pandas`
+- `scikit-learn`
 
----
+## Run
 
-## 📈 Model Evaluation
-
-The model performance is evaluated using:
-
-- Accuracy  
-- Precision  
-- Recall  
-- F1-Score  
-- ROC-AUC Score  
-
----
-
-## 📊 Results
-
-| Model                | Performance |
-|---------------------|------------|
-| Logistic Regression | Moderate   |
-| Random Forest       | High Accuracy & Better Performance |
-
----
-
-## 📌 Key Insights
-
-- Financial attributes strongly influence credit risk  
-- Random Forest performs better due to ensemble learning  
-- Proper preprocessing improves model accuracy significantly  
-
----
-
-## ▶️ How to Run
+### Option 1: Global Python
 
 ```bash
-pip install pandas numpy scikit-learn matplotlib seaborn
+pip install numpy pandas scikit-learn
 python model.py
+```
+
+### Option 2: Project virtual environment on Windows
+
+```powershell
+c:/Users/Biswajit/Documents/CodeAlpha_CreditScoring/.venv/Scripts/python.exe model.py
+```
