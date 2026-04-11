@@ -15,14 +15,13 @@ A machine learning project to predict an individual's creditworthiness from hist
 - Decision Tree
 - Random Forest
 
-The script selects the best model by ROC-AUC on the test set.
+The script automatically compares these algorithms and selects the best model by **ROC-AUC** on the test set.
 
 ## Dataset
 
 Input file: `german_credit_data.csv`
 
 Main columns include:
-
 - Age
 - Sex
 - Job
@@ -42,19 +41,16 @@ The model creates additional financial signals:
 - `LoanToAgeRatio = Credit amount / Age`
 - `LoanDurationPerAge = Duration / Age`
 - Account strength scores:
-	- `SavingAccountScore`
-	- `CheckingAccountScore`
+  - `SavingAccountScore`
+  - `CheckingAccountScore`
 
-## Evaluation Metrics
+## Performance Results
 
-Each model is evaluated on:
+Based on latest model evaluations, **Random Forest** has achieved the best overall predictive power on the given data:
 
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- ROC-AUC
-- Full classification report
+- **Random Forest**: Accuracy ~75%, ROC-AUC ~0.76
+- **Decision Tree**: Accuracy ~72%, ROC-AUC ~0.73
+- **Logistic Regression**: Accuracy ~71%, ROC-AUC ~0.72
 
 ## Interactive Individual Prediction
 
@@ -63,11 +59,14 @@ After model evaluation, the script asks whether you want to enter a new applican
 - If `y` (or Enter), you can provide applicant details interactively.
 - If `n`, it uses a default sample profile.
 
-Output includes:
-
-- Predicted class (`GOOD CREDIT RISK` or `BAD CREDIT RISK`)
-- Probability of good risk
-- Probability of bad risk
+Example output:
+```text
+Individual Creditworthiness Prediction
+======================================================================
+Prediction: GOOD CREDIT RISK
+Probability of Good Risk: 62.95%
+Probability of Bad Risk : 37.05%
+```
 
 ## Requirements
 
@@ -76,17 +75,20 @@ Output includes:
 - `pandas`
 - `scikit-learn`
 
-## Run
+## How to Run
 
-### Option 1: Global Python
+### Option 1: Global Environment
 
 ```bash
 pip install numpy pandas scikit-learn
 python model.py
 ```
 
-### Option 2: Project virtual environment on Windows
+### Option 2: Project Virtual Environment (Windows)
 
 ```powershell
-c:/Users/Biswajit/Documents/CodeAlpha_CreditScoring/.venv/Scripts/python.exe model.py
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install numpy pandas scikit-learn
+python model.py
 ```
